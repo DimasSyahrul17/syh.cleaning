@@ -1,0 +1,711 @@
+{
+	"info": {
+		"_postman_id": "syh-cleaning-api-2025",
+		"name": "SYH.CLEANING API Collection",
+		"description": "API Collection untuk Sistem Booking Jasa Cuci Sepatu - SYH.CLEANING\n\nBase URL: http://localhost:8080\n\nDefault Credentials:\n- Admin: admin@syhcleaning.com / admin123\n- Customer: john@email.com / customer123",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "🔐 Authentication",
+			"item": [
+				{
+					"name": "Register Customer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nama\": \"Test User\",\n    \"email\": \"test@email.com\",\n    \"no_hp\": \"081234567890\",\n    \"password\": \"test123\",\n    \"password_confirm\": \"test123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/auth/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "Registrasi customer baru dengan validasi email/no_hp unique"
+					},
+					"response": []
+				},
+				{
+					"name": "Login Admin",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"identifier\": \"admin@syhcleaning.com\",\n    \"password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login sebagai admin untuk mengakses admin endpoints"
+					},
+					"response": []
+				},
+				{
+					"name": "Login Customer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"identifier\": \"john@email.com\",\n    \"password\": \"customer123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login sebagai customer untuk membuat booking"
+					},
+					"response": []
+				},
+				{
+					"name": "Login via No HP",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"identifier\": \"081234567890\",\n    \"password\": \"customer123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login menggunakan nomor HP sebagai identifier"
+					},
+					"response": []
+				},
+				{
+					"name": "Check Auth Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/auth/me",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"me"
+							]
+						},
+						"description": "Cek status login dan data user saat ini (requires auth)"
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/auth/logout",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"logout"
+							]
+						},
+						"description": "Logout dan hapus session"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "👟 Services (Public)",
+			"item": [
+				{
+					"name": "Get All Services",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/services",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"services"
+							]
+						},
+						"description": "Ambil semua layanan (Fast Cleaning, Deep Cleaning, dll)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Service By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/services/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"services",
+								"1"
+							]
+						},
+						"description": "Ambil detail layanan berdasarkan ID"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "📦 Customer (Protected)",
+			"item": [
+				{
+					"name": "Create Booking",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"service_id\": 1,\n    \"jumlah_sepatu\": 2,\n    \"tanggal_masuk\": \"2025-01-15\",\n    \"catatan\": \"Sepatu sneakers putih, kotor berat\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/customer/bookings",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"customer",
+								"bookings"
+							]
+						},
+						"description": "Buat booking baru (requires customer login)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get My Bookings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/customer/bookings",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"customer",
+								"bookings"
+							]
+						},
+						"description": "Ambil semua booking milik customer yang sedang login"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Booking Detail",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/customer/bookings/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"customer",
+								"bookings",
+								"1"
+							]
+						},
+						"description": "Ambil detail booking berdasarkan ID (hanya milik customer sendiri)"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "👨‍💼 Admin - Services",
+			"item": [
+				{
+					"name": "Create Service",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nama_layanan\": \"Premium Cleaning\",\n    \"deskripsi\": \"Layanan premium dengan perawatan maksimal\",\n    \"harga\": 75000,\n    \"estimasi_hari\": 5\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/admin/services",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"admin",
+								"services"
+							]
+						},
+						"description": "Tambah layanan baru (requires admin login)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Service",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"harga\": 80000,\n    \"estimasi_hari\": 4\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/admin/services/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"admin",
+								"services",
+								"1"
+							]
+						},
+						"description": "Update data layanan"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Service",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/admin/services/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"admin",
+								"services",
+								"1"
+							]
+						},
+						"description": "Hapus layanan berdasarkan ID"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "👨‍💼 Admin - Bookings",
+			"item": [
+				{
+					"name": "Get All Bookings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/admin/bookings",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"admin",
+								"bookings"
+							]
+						},
+						"description": "Ambil semua booking dari semua customer"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Bookings - Menunggu Konfirmasi",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/admin/bookings/status/Menunggu%20Konfirmasi",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"admin",
+								"bookings",
+								"status",
+								"Menunggu%20Konfirmasi"
+							]
+						},
+						"description": "Filter booking dengan status Menunggu Konfirmasi"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Bookings - Diterima",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/admin/bookings/status/Diterima",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"admin",
+								"bookings",
+								"status",
+								"Diterima"
+							]
+						},
+						"description": "Filter booking dengan status Diterima"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Bookings - Proses",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/admin/bookings/status/Proses",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"admin",
+								"bookings",
+								"status",
+								"Proses"
+							]
+						},
+						"description": "Filter booking dengan status Proses"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Bookings - Selesai",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/admin/bookings/status/Selesai",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"admin",
+								"bookings",
+								"status",
+								"Selesai"
+							]
+						},
+						"description": "Filter booking dengan status Selesai"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Bookings - Diambil",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/admin/bookings/status/Diambil",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"admin",
+								"bookings",
+								"status",
+								"Diambil"
+							]
+						},
+						"description": "Filter booking dengan status Diambil"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Bookings - Dibatalkan",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/admin/bookings/status/Dibatalkan",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"admin",
+								"bookings",
+								"status",
+								"Dibatalkan"
+							]
+						},
+						"description": "Filter booking dengan status Dibatalkan"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Booking Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"Selesai\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/admin/bookings/1/status",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"admin",
+								"bookings",
+								"1",
+								"status"
+							]
+						},
+						"description": "Update status booking (Menunggu Konfirmasi, Diterima, Proses, Selesai, Diambil, Dibatalkan)"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Booking",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/admin/bookings/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"admin",
+								"bookings",
+								"1"
+							]
+						},
+						"description": "Hapus booking berdasarkan ID"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "👨‍💼 Admin - Laporan",
+			"item": [
+				{
+					"name": "Get Laporan (All Time)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/admin/laporan",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"admin",
+								"laporan"
+							]
+						},
+						"description": "Generate laporan untuk semua periode"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Laporan (Date Range)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/admin/laporan?start_date=2025-01-01&end_date=2025-01-31",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"admin",
+								"laporan"
+							],
+							"query": [
+								{
+									"key": "start_date",
+									"value": "2025-01-01"
+								},
+								{
+									"key": "end_date",
+									"value": "2025-01-31"
+								}
+							]
+						},
+						"description": "Generate laporan dengan filter tanggal"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Customers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/admin/customers",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"admin",
+								"customers"
+							]
+						},
+						"description": "Ambil semua data customer"
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
